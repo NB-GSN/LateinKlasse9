@@ -390,7 +390,7 @@ ol.steps{padding-left:1.3em} ol.steps li{margin:6px 0}
   body{background:#fff}.noprint,.fab{display:none!important}
   .cert{box-shadow:none}
 }
-.pp{margin-left:-8px;position:relative}
+.pp{margin-left:-5px;position:relative}
 .screen.start>.scenebg,.screen.onboard>.scenebg,.screen.talk>.scenebg,.screen.result>.scenebg{top:auto;height:62vh;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
 .tile .skillbar>span:first-child{display:none}
 .tile .skillbar{margin-top:6px}
