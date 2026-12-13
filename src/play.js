@@ -214,7 +214,8 @@ function stationMenu(st){
   const mode = el("div", "modesel");
   mode.append(el("span", "", "Modus:"));
   [["lehrling","Lehrling","Antworten auswählen, viele Hilfen"],["profi","Profi","selbst schreiben und eintippen, doppelte Gloria, goldener Lorbeer"]].forEach(([m, n, d]) => {
-    const b = btn(`<b>${n}</b><small>${d}</small>`, "mode " + ((r.mode || S.mode) === m ? "on" : ""), () => { r.mode = m; save(); stationMenu(st); }); mode.append(b);
+    const rec = m === "profi" && st.n >= 3 && !profi;
+    const b = btn(`<b>${n}${rec ? ` <span class="rectag">empfohlen</span>` : ""}</b><small>${d}</small>`, "mode " + ((r.mode || S.mode) === m ? "on" : ""), () => { r.mode = m; if(m === "profi") S.mode = "profi"; save(); stationMenu(st); }); mode.append(b);
   });
   s.append(mode);
   const list = el("div", "steps"); s.append(list);
@@ -225,6 +226,10 @@ function stationMenu(st){
     if(!locked) b.onclick = () => { sfx("click"); runStep(st, x.k); };
     list.append(b);
   });
+  if(st.n >= 3 && !profi && !r.done && !r.profiAsked){
+    later(() => { r.profiAsked = true; save(); modal(`${portrait("tiro", "md")}<h2>Zeit für den Profi-Modus!</h2><p>Die Satz-Knacker-Methode hast du jetzt zweimal durchgezogen. In der Kursarbeit musst du die Übersetzung <b>selbst aufschreiben</b>, ohne Auswahl. Genau das trainiert der Profi-Modus: Du tippst Formen und Übersetzungen selbst ein und vergleichst mit der Musterlösung.</p><p class="small">Dafür gibt es doppelte Gloria und den goldenen Lorbeer. Zurückschalten kannst du jederzeit oben bei „Modus“.</p>`,
+      [["Profi-Modus ▸", "gold", () => { r.mode = "profi"; S.mode = "profi"; save(); stationMenu(st); }], ["Noch Lehrling", "ghost", null]], {sticky:true}); }, 350);
+  }
   if(r.done){
     s.append(el("div", "card donebox", `<p>✅ Station geschafft ${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)} ${r.gold ? `<span class="goldtag">goldener Lorbeer</span>` : ""}</p><p class="small">Code für diese Station: <b class="code">${st.code}</b></p>`));
   }
