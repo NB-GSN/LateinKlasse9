@@ -1,0 +1,382 @@
+#L3
+equus|equī m.|das Pferd
+ego/mē|Pers.-Pron.|ich/mich
+tū/tē|Pers.-Pron.|du/dich
+nōs|Pers.-Pron.|wir/uns
+vōs|Pers.-Pron.|ihr/euch
+canis|canis m.|der Hund
+dēlectāre|dēlectō|erfreuen
+bōs|bovis m.|das Rind, der Ochse
+alere|alō|nähren, ernähren
+paulō post||ein wenig später
+villa|villae f.|das Landhaus, das Landgut
+salūtāre|salūtō|grüßen
+iam|Adv.|schon, gleich, jetzt
+uxor|uxōris f.|die Ehefrau
+cēna|cēnae f.|die Mahlzeit, das Essen
+parāre|parō|vorbereiten, zubereiten
+adiuvāre|adiuvō|unterstützen
+in|Präp. + Akk.|in (… hinein)
+properāre|properō|eilen, sich beeilen
+īnstruere|īnstruō|anweisen, unterrichten
+ante|Präp. + Akk.|vor
+agere|agō|tun, handeln
+ad|Präp. + Akk.|zu (… hin)
+bene|Adv.|gut
+caedere|caedō|töten, schlachten
+servāre|servō|retten
+certē|Adv.|sicher, gewiss
+hortus|hortī m.|der Garten
+esse|sum, es, est|sein
+per|Präp. + Akk.|über, durch
+autem|Konj.|aber
+obsecrāre|obsecrō|anflehen
+igitur|Adv.|also
+#L4
+schola|scholae f.|die Schule
+dūcere|dūcō|führen
+vocāre|vocō|rufen
+magister|magistrī m.|der Lehrer
+sedēre|sedeō|sitzen
+cōnsīdere|cōnsīdō|sich hinsetzen
+-que|Konj.|und
+habēre|habeō|haben, halten
+-ne?||Fragesignal (unübersetzt)
+tabula|tabulae f.|das Wachstäfelchen
+discipulus|discipulī m.|der Schüler
+discipula|discipulae f.|die Schülerin
+nōnne?||etwa nicht?, doch wohl?
+posse|possum, potes, potest|können
+discere|discō|lernen
+num?||denn?, etwa?
+scrībere|scrībō|schreiben
+atque|Konj.|und
+legere|legō|lesen
+tacēre|taceō|schweigen
+monēre|moneō|ermahnen, mahnen
+nōlī, nōlīte|+ Inf.|Verbot: … nicht!
+ita|Adv.|so
+posteā|Adv.|danach, später
+quis?||wer?
+mōnstrāre|mōnstrō|zeigen
+rīdēre|rīdeō|lachen, (+ Akk.) jdn. auslachen
+domum||nach Hause
+pūnīre|pūniō|bestrafen
+portāre|portō|tragen
+docēre|doceō|unterrichten, lehren
+ergō|Adv.|deshalb, also
+#L5
+forum|forī n.|das Forum, der Marktplatz
+Rōmānus|-a, -um|römisch
+multī|-ae, -a Pl.|viele
+monumentum|monumentī n.|das Denkmal
+statua|statuae f.|die Statue
+parvus|-a, -um|klein
+magnus|-a, -um|groß
+pulcher|pulchra, pulchrum|schön
+prope|Präp. + Akk.|nahe bei
+homō|hominis m.|der Mensch, der Mann
+cōnspicere|cōnspiciō|erblicken, sehen
+accēdere|accēdō|sich nähern, herbeikommen
+īrātus|-a, -um|zornig, wütend
+amīcus|amīcī m.|der Freund
+amīca|amīcae f.|die Freundin
+facere|faciō|machen, tun
+cupere|cupiō|wollen, wünschen
+praebēre|praebeō|bieten, gewähren
+tam|Adv.|so
+capere|capiō|fangen, ergreifen
+accūsāre|accūsō|beschuldigen
+incipere|incipiō|anfangen, beginnen
+fūr|fūris m.|der Dieb
+malus|-a, -um|schlecht, böse
+fugere|fugiō (+ Akk.)|fliehen (vor), entkommen
+aureus|-a, -um|golden
+dōnum|dōnī n.|das Geschenk
+reddere|reddō|zurückgeben
+aut|Konj.|oder
+mors|mortis f.|der Tod
+manēre|maneō|bleiben, erwarten
+bonus|-a, -um|gut
+rēctus|-a, -um|gerade, richtig, ehrlich
+miser|misera, miserum|arm, unglücklich
+profectō|Adv.|tatsächlich
+tūtus|-a, -um|sicher
+#L6
+Circus Maximus|Circī Maximī m.|der Circus Maximus
+spectātor|spectātōris m.|der Zuschauer
+gaudium|gaudiī n.|die Freude
+agitātor|agitātōris m.|der Wagenlenker
+praeclārus|-a, -um|berühmt, ausgezeichnet
+tandem|Adv.|schließlich, endlich
+tunica|tunicae f.|die Tunika
+meus|-a, -um|mein(e)
+tuus|-a, -um|dein(e)
+noster|-tra, -trum|unser(e)
+vester|-tra, -trum|euer, eure
+suus|-a, -um (refl.)|sein(e), ihr(e)
+eius|nicht-refl.|sein(e), ihr(e), dessen, deren
+eōrum|eārum, eōrum|deren, ihr(e)
+vincere|vincō|siegen, besiegen
+verbum|verbī n.|das Wort
+nōn iam|Adv.|nicht mehr
+signum|signī n.|das Zeichen
+imperātor|imperātōris m.|der Kaiser, der Feldherr
+tuba|tubae f.|die Trompete
+canere|canō|ertönen
+dare|dō|geben
+cūnctī|-ae, -a Pl.|alle
+incitāre|incitō|antreiben, anfeuern
+cēterī|-ae, -a Pl.|die übrigen
+arcēre|arceō|abwehren, fernhalten
+surgere|surgō|aufstehen, sich erheben
+inter|Präp. + Akk.|zwischen, unter
+praestāre|praestō|sich hervortun, besser sein
+crēscere|crēscō|wachsen
+simul|Adv.|gleichzeitig, zugleich
+ferē|Adv.|fast, etwa
+tangere|tangō|berühren
+mortuus|-a, -um|tot
+sē|Akk.|sich
+pecūnia|pecūniae f.|das Geld
+spectāre|spectō|anschauen, betrachten
+audītor|audītōris m.|der Zuhörer
+victor|victōris m.|der Sieger
+#L11
+socius|sociī m.|der Gefährte
+dolus|dolī m.|die List
+adhibēre|adhibeō, adhibuī|anwenden
+cōnstruere|cōnstruō, cōnstrūxī|bauen, errichten
+īre|eō, iī|gehen
+occultāre|occultō|verbergen
+urbs|urbis f. (Gen. Pl. urbium)|die Stadt
+recipere|recipiō, recēpī|zurücknehmen; sē recipere: sich zurückziehen
+ūnus|-a, -um (Gen. ūnīus)|einer
+relinquere|relinquō, relīquī|zurücklassen, verlassen
+hic|haec, hoc|dieser, diese, dieses
+significāre|significō|anzeigen, bedeuten, bezeichnen
+aliī … aliī||die einen … die anderen
+timēre|timeō, timuī|(sich) fürchten, Angst haben (vor)
+dēlēre|dēleō, dēlēvī|zerstören, vernichten
+sacerdōs|sacerdōtis m./f.|der Priester, die Priesterin
+ille|illa, illud|jener, jene, jenes; der dort
+fallere|fallō, fefellī|täuschen
+appārēre|appāreō, appāruī|erscheinen
+lacrima|lacrimae f.|die Träne
+dōnāre|dōnō|schenken
+crēdere|crēdō, crēdidī|vertrauen, glauben
+quia|Subj.|weil
+dubitāre|dubitō|zögern, zweifeln
+duo|duae, duo|zwei
+petere|petō, petīvī|angreifen, aufsuchen, (er)bitten
+occīdere|occīdō, occīdī|töten
+inquit|3. P. Sg.|er/sie sagt(e)
+vīvus|-a, -um|lebendig, lebend
+īra|īrae f.|der Zorn
+accendere|accendō, accendī|anzünden, entzünden
+tunc|Adv.|dann, damals
+quamquam|Subj.|obwohl
+perīculum|perīculī n.|die Gefahr
+vērus|-a, -um|wahr, richtig
+sine|Präp. + Abl.|ohne
+timor|timōris m.|die Furcht, die Angst
+proximus|-a, -um|der nächste
+porta|portae f.|das Tor
+aperīre|aperiō, aperuī|öffnen
+intereā|Adv.|inzwischen
+tēctum|tēctī n.|das Haus, das Dach
+Graecī|Graecōrum m. Pl.|die Griechen
+Trōia|Trōiae f.|Troja
+#L12
+diū|Adv.|lange
+ubīque|Adv.|überall
+prō|Präp. + Abl.|für
+adīre|adeō, adiī|an jdn. herangehen, sich jdm. nähern
+perīre|pereō, periī|ums Leben kommen, sterben
+pius|-a, -um|pflichtbewusst
+currere|currō, cucurrī|laufen
+penātēs|penātium m. Pl.|die Penaten (Hausgötter)
+annus|annī m.|das Jahr
+īnfirmus|-a, -um|schwach, geschwächt
+dextra|dextrae f.|die rechte Hand
+capere|capiō, cēpī|fangen, ergreifen
+ruīnae|ruīnārum f. Pl.|die Ruinen, die Trümmer
+flamma|flammae f.|die Flamme
+lītus|lītoris n.|die Küste, der Strand
+iter|itineris n.|der Weg, der Marsch
+respicere|respiciō, respexī|zurückblicken
+oculus|oculī m.|das Auge
+trādere|trādō, trādidī|übergeben, anvertrauen
+nōmen|nōminis n.|der Name
+dēspērāre|dēspērō|die Hoffnung aufgeben, verzweifeln
+cum|Subj. + Perf.|als (plötzlich)
+umbra|umbrae f.|der Schatten
+fātum|fātī n.|das Schicksal
+patria|patriae f.|die Heimat
+novus|-a, -um|neu
+mūnus|mūneris n.|die Aufgabe
+temptāre|temptō|versuchen
+nāvis|nāvis f. (Gen. Pl. nāvium)|das Schiff
+#L13
+post|Präp. + Akk.|nach
+error|errōris m.|die Irrfahrt
+exīre|exeō, exiī|hinausgehen, verlassen
+habitāre|habitō|wohnen, bewohnen
+futūrus|-a, -um|zukünftig
+voluntās|voluntātis f.|der Wille, der Wunsch
+cōgnōscere|cōgnōscō, cōgnōvī|erfahren, erkennen
+ipse|ipsa, ipsum|selbst, persönlich
+cōnsistere|cōnsistō, cōnstitī|haltmachen, sich aufstellen
+tempus|temporis n.|die Zeit, der Zeitpunkt
+deinde|Adv.|hierauf, dann
+prōvidēre|prōvideō, prōvīdī|voraussehen, vorhersehen
+quandō?|Adv.|wann?
+fīnis|fīnis m. (Gen. Pl. fīnium)|das Ende, das Ziel
+tot||so viele
+cōnsīdere|cōnsīdō, cōnsēdī|sich hinsetzen, sich niederlassen
+grātia|grātiae f.|der Dank; grātiam habēre: dankbar sein
+īnstituere|īnstituō, īnstituī|veranstalten, errichten
+dēligere|dēligō, dēlēgī|auswählen
+subīre|subeō, subiī|ertragen, auf sich nehmen
+terra|terrae f.|die Erde, das Land
+mox|Adv.|bald
+hostis|hostis m. (Gen. Pl. hostium)|der Feind
+bellum|bellī n.|der Krieg
+adesse|adsum, adfuī|da sein; (+ Dat.) jdm. helfen
+cēdere|cēdō, cessī|gehen, (zurück)weichen; nachgeben
+Italia|Italiae f.|Italien
+#L14
+condere|condō, condidī|gründen
+parāre|parō|vorbereiten; (+ Inf.) sich vorbereiten, etwas zu tun
+lupa|lupae f.|die Wölfin
+pāstor|pāstōris m.|der Hirte
+invenīre|inveniō, invēnī|finden
+alere|alō, aluī|nähren, ernähren
+uterque||jeder von beiden
+regere|regō, rēxī|lenken, herrschen
+cōnsilium|cōnsiliī n.|der Rat, die Beratung; der Plan
+sex||sechs
+avis|avis f. (Gen. Pl. avium)|der Vogel
+rēgnum|rēgnī n.|die Herrschaft, das Königreich
+duodecim||zwölf
+volāre|volō|eilen, fliegen
+rīpa|rīpae f.|das Ufer
+convenīre|conveniō, convēnī|zusammenkommen
+habēre|habeō, habuī|haben, halten
+rēx|rēgis m.|der König
+contendere|contendō, contendī|behaupten
+quod|Subj.|weil
+anteā|Adv.|vorher, früher
+appellāre|appellō|ansprechen, (jdn. etwas) nennen
+vix|Adv.|kaum
+incipere|incipiō, coepī|anfangen, beginnen
+mūrus|mūrī m.|die Mauer
+īnstruere|īnstruō, īnstrūxī|anweisen; bauen
+rīdēre|rīdeō, rīsī|lachen, auslachen
+ō(h)!||oh, ach
+scelestus|-a, -um|verbrecherisch
+caedere|caedō, cecīdī|töten, schlachten
+caedēs|caedis f. (Gen. Pl. caedium)|die Ermordung, der Mord
+occupāre|occupō|einnehmen, besetzen
+#L16
+ārdēre|ārdeō, ārsī|brennen
+obses|obsidis m./f.|die Geisel
+nōnnūllī|-ae, -a Pl.|einige, manche
+castra|castrōrum n. Pl.|das Lager
+flūmen|flūminis n.|der Fluss
+tēlum|tēlī n.|das Geschoss
+iactāre|iactō, iactāvī, iactātum|werfen, schleudern
+neque|Konj.|und nicht, aber nicht
+vulnus|vulneris n.|die Wunde
+recipere|recipiō, recēpī, receptum|zurückziehen, aufnehmen
+sollicitāre|sollicitō, sollicitāvī, sollicitātum|beunruhigen, erregen
+foedus|foederis n.|der Vertrag, das Bündnis
+quī|quae, quod|der, die, das; welcher, welche, welches
+vocāre|vocō, vocāvī, vocātum|rufen
+explēre|expleō, explēvī, explētum|erfüllen
+reprehendere|reprehendō, reprehendī, reprehēnsum|tadeln
+pūnīre|pūniō, pūnīvī, pūnītum|bestrafen
+nūntius|nūntiī m.|der Bote
+iubēre|iubeō, iussī, iussum|befehlen
+repetere|repetō, repetīvī, repetītum|zurückverlangen
+sī|Subj.|wenn
+rumpere|rumpō, rūpī, ruptum|brechen, zerbrechen
+aliter|Adv.|sonst, andernfalls
+apud|Präp. + Akk.|bei
+reddere|reddō, reddidī, redditum|zurückgeben
+lībertās|lībertātis f.|die Freiheit
+remittere|remittō, remīsī, remissum|zurückschicken
+virtūs|virtūtis f.|die Tapferkeit, die Tugend
+is|ea, id|dieser, diese, dieses; er, sie, es
+redūcere|redūcō, redūxī, reductum|zurückführen
+facinus|facinoris n.|die Handlung, die Tat
+laudāre|laudō, laudāvī, laudātum|loben
+ob|Präp. + Akk.|wegen
+honor|honōris m.|die Ehre
+afficere|afficiō, affēcī, affectum + Abl.|mit etw. versehen
+pōnere|pōnō, posuī, positum|stellen, setzen
+trādere|trādō, trādidī, trāditum|übergeben, überliefern
+#L17
+gravis|grave|schwer, charakterfest, ernst
+comes|comitis m.|der Begleiter
+prōvincia|prōvinciae f.|die Provinz
+grandis|grande|groß, bedeutend
+mōs|mōris m.|die Sitte, der Brauch
+illūstris|illūstre|bekannt, berühmt
+cōgnōscere|cōgnōscō, cōgnōvī, cōgnitum|erfahren, erkennen; kennenlernen
+varius|-a, -um|verschieden, verschiedenartig
+dīvidere|dīvidō, dīvīsī, dīvīsum|teilen, unterteilen
+omnis|omne|jeder, ganz (Sg.); alle (Pl.)
+singulāris|singulāre|einzigartig
+velut||wie zum Beispiel
+vās|vāsis n.|das Gefäß
+praebēre|praebeō, praebuī, praebitum|bieten, gewähren
+ubī|Subj.|als, sobald
+rēgius|-a, -um|königlich
+audāx|Gen. audācis|wagemutig, frech
+audēre|audeō|wagen
+agere|agō, ēgī, āctum|tun, handeln
+alius|alia, aliud|ein anderer
+modus|modī m.|die Art, die Weise
+mittere|mittō, mīsī, missum|schicken, wegschicken
+fēlīx|Gen. fēlīcis|glücklich
+ingēns|Gen. ingentis|ungeheuer groß
+celer|celeris, celere|schnell
+ācer|ācris, ācre|energisch, heftig, scharf
+sibī|Dat.|sich
+parāre|parō|vorbereiten; verschaffen
+#L18
+nāvigāre|nāvigō|segeln
+pīrāta|pīrātae m.|der Seeräuber, der Pirat
+capere|capiō, cēpī, captum|fangen; einnehmen; gefangen nehmen
+brevis|breve|kurz
+dux|ducis m.|der Anführer
+nōbilis|nōbile|adlig, vornehm
+dīves|Gen. dīvitis|reich
+solvere|solvō, solvī, solūtum|zahlen, bezahlen
+vīgintī||zwanzig
+nūllus|-a, -um (Gen. nūllīus)|keiner
+terrēre|terreō, terruī, territum|jdn. erschrecken
+tantum|Adv.|nur
+poscere|poscō, poposcī|fordern
+quīnquāgintā||fünfzig
+propinquus|-a, -um|nahe, benachbart
+colligere|colligō, collēgī, collēctum|sammeln
+sē gerere|gerō, gessī, gestum|sich verhalten
+cum|Subj. + Impf.|(jedes Mal) wenn
+dormīre|dormiō|schlafen
+carmen|carminis n.|das Gedicht, das Lied
+recitāre|recitō|vorlesen
+laus|laudis f.|das Lob
+audācia|audāciae f.|die Frechheit, der Mut
+perturbāre|perturbō|verwirren, in Unruhe versetzen
+captīvus|captīvī m.|der Gefangene
+an?||oder (etwa)?
+supplicium|suppliciī n.|die Todesstrafe
+redīre|redeō, rediī, reditum|zurückkehren
+expōnere|expōnō, exposuī, expositum|aussetzen
+īnstāre|īnstō, īnstitī|bevorstehen, drohen; verfolgen
+carcer|carceris m.|das Gefängnis
+amor|amōris m.|die Liebe
+terror|terrōris m.|der Schrecken
+Caesar|Caesaris m.|Caesar
