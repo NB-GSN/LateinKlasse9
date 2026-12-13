@@ -73,7 +73,8 @@ function openHelper(topic){
 /* ---------- Start ---------- */
 function startScreen(){
   const s = screen("start");
-  s.append(el("div", "scenebg", sceneSVG("forum")));
+  if(IMG("titel")) s.classList.add("titelimg");
+  s.append(el("div", "scenebg", sceneSVG(IMG("titel") ? "titel" : "forum")));
   const c = el("div", "title-card");
   c.innerHTML = `${emblemSVG()}<h1>VENI · VIDI · VERTI</h1><p class="subt">Ich kam, ich sah, ich übersetzte.</p><p class="tagline">Auf Caesars Spuren zur Latein-Kursarbeit</p>`;
   const r = el("div", "col");

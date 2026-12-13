@@ -62,7 +62,7 @@ src/                Quelltext
   train.js          Übungsplatz, Vokabeltrainer, Satz-Labor, Papier, Probe-Kursarbeit
   hub.js            Start, Karte, Menü, Lateinhelfer, Fahrplan, Elternbereich
   style.css, head.html, build.js
-img/                Bilder im Graphic-Novel-Stil (WebP: p-*.webp Porträts, Hintergründe,
+img/                Bilder im Graphic-Novel-Stil (WebP: p-*.webp Porträts, p-player0–3 Spielfigur, Hintergründe,
                     pergament, tafel). build.js bettet sie ein; fehlt ein Bild, bleibt die SVG-Szene.
 data/vocab.txt      Vokabelliste als Text (Lektion | Latein | Angaben | Deutsch)
 icons/, manifest.webmanifest   App-Symbol fürs iPad

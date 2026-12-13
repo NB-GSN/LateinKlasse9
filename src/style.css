@@ -475,3 +475,9 @@ h1,h2,h3,.tb-t{letter-spacing:.01em}
 @media (max-width:600px){.eaglebar .eagles i{width:22px;height:22px}}
 .eaglebar .eb-t b{font-size:1.05rem}.eaglebar .eb-t small{font-size:.85rem}
 .eaglebar .eagles i{width:34px;height:34px}
+/* Titelbild */
+.screen.start.titelimg{justify-content:flex-end;padding-bottom:6vh}
+.screen.start.titelimg>.scenebg{top:0;height:100%;-webkit-mask-image:none;mask-image:none}
+.screen.start.titelimg>.scenebg img{object-position:50% 20%}
+.screen.start.titelimg>.scenebg::after{background:linear-gradient(rgba(20,18,28,0) 35%,rgba(20,18,28,.7) 62%,rgba(20,18,28,.95) 100%)}
+.screen.start.titelimg .title-card>svg:first-child,.screen.start.titelimg .title-card>.emblem{display:none}
