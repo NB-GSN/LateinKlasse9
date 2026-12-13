@@ -148,16 +148,18 @@ function duel(cfg){
   topbar(s, cfg.title, () => { D.ended = true; cfg.back(); }, cfg.profi ? `<span class="goldtag">Profi</span>` : "");
   const arena = el("div", "arena");
   arena.innerHTML = `<div class="scenebg">${sceneSVG(cfg.scene)}</div>
-    <div class="fighter me"><div class="hp"><i></i></div><div class="fname">${esc(pname())}</div>${portrait("player", "fig")}</div>
-    <div class="vs">VS<div class="combo"></div></div>
-    <div class="fighter foe"><div class="hp"><i></i></div><div class="fname">${cfg.foeName || CAST[cfg.foe].name}</div>${portrait(cfg.foe, "fig")}</div>
-    <div class="dmg"></div>`;
+    <div class="duo"><div class="who me">${portrait("player")}<span class="fname">${esc(pname())}</span></div>
+      <div class="mid">Wortgefecht<div class="combo"></div></div>
+      <div class="who foe">${portrait(cfg.foe)}<span class="fname">${cfg.foeName || CAST[cfg.foe].name}</span></div></div>
+    <div class="waage"><span class="zeiger"></span></div><div class="waage-lab"><span>deine Argumente</span><span>${cfg.foeName || CAST[cfg.foe].name}</span></div>
+    <div class="ruf me"></div><div class="ruf foe"></div>`;
   s.append(arena);
   if(cfg.sub) s.append(el("p", "sub center", cfg.sub));
   const box = el("div", "qbox"); s.append(box);
-  const hpMe = arena.querySelector(".me .hp i"), hpFoe = arena.querySelector(".foe .hp i"), comboEl = arena.querySelector(".combo"), dmgEl = arena.querySelector(".dmg");
-  const draw = () => { hpMe.style.width = D.php + "%"; hpFoe.style.width = Math.max(0, D.fhp / (cfg.hp || 100) * 100) + "%"; hpMe.parentNode.classList.toggle("low", D.php <= 30); comboEl.innerHTML = D.combo >= 2 ? `Combo ×${D.combo}` : ""; };
-  const pop = (txt, side) => { dmgEl.className = "dmg show " + side; dmgEl.textContent = txt; later(() => dmgEl.className = "dmg", 700); };
+  const waage = arena.querySelector(".waage"), comboEl = arena.querySelector(".combo");
+  const draw = () => { const v = Math.max(4, Math.min(96, 50 + (1 - Math.max(0, D.fhp) / (cfg.hp || 100)) * 46 - (100 - D.php) * .46)); waage.style.setProperty("--v", v + "%"); comboEl.innerHTML = D.combo >= 2 ? `Serie ×${D.combo}` : ""; };
+  const RUF_ME = ["Rēctē!","Ita est!","Certē!","Optimē!","Sīc est!","Bene dīxistī!"], RUF_FOE = ["Errās!","Minimē!","Falsum!","Nōn ita!","Ha!"];
+  const pop = (txt, side) => { const r = arena.querySelector(".ruf." + side); r.textContent = txt; r.classList.add("on"); later(() => r.classList.remove("on"), 900); };
   draw();
   const next = () => {
     if(D.ended) return;
@@ -167,18 +169,18 @@ function duel(cfg){
       if(ok){
         D.combo++; const dmg = Math.min(26, 12 + D.combo * 3 - (hint ? 4 : 0));
         D.fhp -= dmg; sfx(D.combo >= 3 ? "combo" : "hit");
-        arena.querySelector(".foe").classList.add("hit"); later(() => arena.querySelector(".foe").classList.remove("hit"), 400);
-        pop("-" + dmg, "foe"); addGloria(cfg.profi ? 4 : 2);
+        arena.querySelector(".who.foe").classList.add("hit"); later(() => arena.querySelector(".who.foe").classList.remove("hit"), 400);
+        pop(pick(RUF_ME), "me"); addGloria(cfg.profi ? 4 : 2);
       } else {
         D.combo = 0; D.err++; const dmg = cfg.profi ? 20 : 15; D.php = Math.max(0, D.php - dmg); sfx("hurt");
-        arena.querySelector(".me").classList.add("hit"); later(() => arena.querySelector(".me").classList.remove("hit"), 400);
-        pop("-" + dmg, "me");
+        arena.querySelector(".who.me").classList.add("hit"); later(() => arena.querySelector(".who.me").classList.remove("hit"), 400);
+        pop(pick(RUF_FOE), "foe");
       }
       draw();
-      if(D.fhp <= 0){ D.ended = true; sfx("ko"); arena.querySelector(".foe").classList.add("ko"); later(() => cfg.onWin({err:D.err, hp:D.php, n:D.n}), 1100); return; }
-      if(D.php <= 0){ D.ended = true; arena.querySelector(".me").classList.add("ko");
-        later(() => modal(`<h2>Rückzug!</h2>${portrait("tiro", "md")}<p>Tiro zieht dich aus dem Kampf. Kein Problem: Wer verliert, lernt am meisten! Die Fehler kommen als <b>Rache-Aufgaben</b> zurück.</p>`,
-          [["Nochmal kämpfen", "gold", () => duel(cfg)], ["Zurück", "ghost", cfg.back]], {sticky:true}), 900); return; }
+      if(D.fhp <= 0){ D.ended = true; sfx("ko"); arena.querySelector(".who.foe").classList.add("ko"); later(() => cfg.onWin({err:D.err, hp:D.php, n:D.n}), 1100); return; }
+      if(D.php <= 0){ D.ended = true; arena.querySelector(".who.me").classList.add("ko");
+        later(() => modal(`<h2>Rückzug!</h2>${portrait("tiro", "md")}<p>Tiro nimmt dich zur Seite: Diesmal hatte der Gegner die besseren Argumente. Kein Problem: Wer verliert, lernt am meisten! Die Fehler kommen als <b>Rache-Aufgaben</b> zurück.</p>`,
+          [["Nochmal antreten", "gold", () => duel(cfg)], ["Zurück", "ghost", cfg.back]], {sticky:true}), 900); return; }
       next();
     }});
   };
@@ -197,7 +199,7 @@ function stationSteps(st){
   steps.push({k:"vok", ic:"vok", t:"Vokabel-Runde", sub:`Lektion ${st.lessons.join(" + ")} · 10 Wörter`});
   steps.push({k:"train", ic:SKILLS[st.skills[0]].icon, t:"Training", sub:st.focus});
   steps.push({k:"werk", ic:"methode", t:"Übersetzungs-Werkstatt", sub:`${st.text.length} Sätze, Schritt für Schritt`});
-  steps.push({k:"duell", ic:"schwert", t:`Duell gegen ${CAST[st.foe].name}`, sub:"Alles aus dieser Station"});
+  steps.push({k:"duell", ic:"schwert", t:`Wortgefecht mit ${CAST[st.foe].name}`, sub:"Alles aus dieser Station"});
   return steps;
 }
 function stepDone(st, k){ if(k.startsWith("camp:")) return !!S.camp[k.slice(5)]; return !!stRec(st.id).steps[k]; }
@@ -239,7 +241,7 @@ function runStep(st, k){
   if(k === "werk"){ if(r.wsDone || !r.ws){ r.ws = 0; r.wsErr = 0; r.wsDone = false; } }
   if(k === "werk") return werkstattRun(st.text, {title:`Werkstatt: ${st.title}`, back, profi, start:r.ws, save:(i, e) => { r.ws = i; r.wsErr = (r.wsErr || 0) + e; save(); },
     onDone:() => { r.wsDone = true; r.wsBest = r.wsErr; r.ws = 0; finish(0); }});
-  if(k === "duell") return duel({title:`Duell: ${CAST[st.foe].name}`, foe:st.foe, scene:st.id, amb:st.id, profi, help:skillTopic(st.skills[0]), back, sub:`Jede richtige Antwort trifft. Serien geben eine Combo!`,
+  if(k === "duell") return duel({title:`Wortgefecht: ${CAST[st.foe].name}`, foe:st.foe, scene:st.id, amb:st.id, profi, help:skillTopic(st.skills[0]), back, sub:`Jede richtige Antwort ist ein Argument für dich. Bring die Waage ganz auf deine Seite!`,
     gen:mixGen(st.skills.concat(["kw"]).filter((x, i, a) => a.indexOf(x) === i), st.lessons, .3),
     onWin:res => stationWon(st, res)});
 }
@@ -252,9 +254,9 @@ function stationWon(st, res){
   const s = screen("result");
   s.append(el("div", "scenebg dim", sceneSVG(st.id)));
   const nx = STATIONS[stationIndex(st.id) + 1];
-  resultCard(s, {title:`${CAST[st.foe].name} ist besiegt!`, stars, glory,
-    text:`<p>Station ${st.n} geschafft: <b>${st.title}</b>.</p>${profi ? `<p><span class="goldtag">goldener Lorbeer</span> im Profi-Modus!</p>` : ""}<p class="small">Dein Code: <b class="code">${st.code}</b> (damit kannst du die nächste Station auch auf einem anderen Gerät freischalten)</p>
-      <p class="small">★ fürs Schaffen · ★ wenn die Werkstatt mit höchstens ${st.text.length} Fehlern lief · ★ wenn du das Duell mit mindestens 60 % Leben gewonnen hast</p>`,
+  resultCard(s, {title:`${CAST[st.foe].name} gibt sich geschlagen!`, stars, glory,
+    text:`<p>Station ${st.n} geschafft: <b>${st.title}</b>.</p>${first ? `<div class="eaglewin"><svg viewBox="0 0 48 48">${ICONS.adler}</svg><span><b>Legionsadler erobert!</b> (${eagles()} / 6)${gearOf(eagles()) !== gearOf(eagles() - 1) ? `<br>Neue Ausrüstung: <b>${gearOf().name}</b>` : ""}</span>${gearOf(eagles()) !== gearOf(eagles() - 1) ? portrait("player", "sm") : ""}</div>` : ""}${profi ? `<p><span class="goldtag">goldener Lorbeer</span> im Profi-Modus!</p>` : ""}<p class="small">Dein Code: <b class="code">${st.code}</b> (damit kannst du die nächste Station auch auf einem anderen Gerät freischalten)</p>
+      <p class="small">★ fürs Schaffen · ★ wenn die Werkstatt mit höchstens ${st.text.length} Fehlern lief · ★ wenn du das Wortgefecht mit wenigen Fehlern gewonnen hast</p>`,
     buttons:[["Zur Karte ▸", "gold", () => mapScreen(nx ? nx.id : "iden")]]});
 }
 
@@ -405,6 +407,7 @@ function bossPhase(i){
 }
 function certificate(){
   const s = screen("certscreen");
+  if(sceneSVG("triumph")) s.append(el("div", "scenebg", sceneSVG("triumph")));
   const stars = STATIONS.reduce((a, st) => a + ((S.st[st.id] || {}).stars || 0), 0), golds = STATIONS.filter(st => (S.st[st.id] || {}).gold).length;
   s.append(el("div", "card cert pop", `${emblemSVG()}<div class="cert-h">SENATUS POPULUSQUE ROMANUS</div><h1>Urkunde</h1>
     <p>Hiermit wird bezeugt, dass</p><p class="cert-name">${esc(pname())}</p><p>Caesars Weg von Rom bis zu den Iden des März vollendet,<br>alle Gegner besiegt und die Warnung an Caesar übersetzt hat.</p>

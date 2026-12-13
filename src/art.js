@@ -104,10 +104,27 @@ function shade(hex, p){
   const f = c => Math.max(0, Math.min(255, Math.round(p < 0 ? c * (1 + p) : c + (255 - c) * p)));
   return "#" + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
 }
-function portrait(id, cls = ""){ return `<div class="portrait ${cls}" style="--pc:${(CAST[id] || {}).col || "#999"}">${bustSVG(id)}</div>`; }
+function portraitKey(id){ if(id === "caesar" && typeof S !== "undefined" && S.st && (S.st.gallien || {}).done && IMG("p-caesar2")) return "p-caesar2"; return "p-" + id; }
+/* Caesars Ausrüstung wächst mit: 0–1 Station Tunika, 2–3 Toga, 4–5 Rüstung, 6 Feldherrnmantel + Lorbeer */
+const GEAR = [
+  {min:0, name:"Tunika des Schreibers", look:{}},
+  {min:2, name:"Toga des jungen Römers", look:{cloth:"toga", ccol:"#efe9dd", stripe:"#7a1630"}},
+  {min:4, name:"Rüstung des Legaten", look:{cloth:"armor", ccol:"#b08a3c", cape:"#8e1b1b", acc:"none"}},
+  {min:6, name:"Feldherrnmantel und Lorbeer", look:{cloth:"armor", ccol:"#c9a24a", cape:"#7a1630", head:"laurel", expr:"proud", acc:"none"}},
+];
+function eagles(){ return typeof S !== "undefined" && S.st ? STATIONS.filter(st => (S.st[st.id] || {}).done).length : 0; }
+function gearOf(n = eagles()){ let g = GEAR[0]; GEAR.forEach(x => { if(n >= x.min) g = x; }); return g; }
+function portrait(id, cls = ""){
+  if(id === "player"){ const g = gearOf(), src = IMG("p-player" + GEAR.indexOf(g));
+    return src ? `<div class="portrait img ${cls}" style="--pc:#8e1b1b"><img src="${src}" alt="${g.name}"></div>` : `<div class="portrait ${cls}" style="--pc:#8e1b1b">${bustSVG("player", {look:g.look})}</div>`; }
+  const src = IMG(portraitKey(id));
+  if(src) return `<div class="portrait img ${cls}" style="--pc:${(CAST[id] || {}).col || "#999"}"><img src="${src}" alt="${(CAST[id] || {}).name || ""}"></div>`;
+  return `<div class="portrait ${cls}" style="--pc:${(CAST[id] || {}).col || "#999"}">${bustSVG(id)}</div>`;
+}
 
 /* ---------- Symbole ---------- */
 const ICONS = {
+  adler:'<path d="M24 31v15" stroke="#7a5a1a" stroke-width="3"/><rect x="15" y="29" width="18" height="4" rx="1.5" fill="#d4a63a" stroke="#5a3e10" stroke-width="1.5"/><path d="M21 19C17 15 11 8 3 4c2 4 2 6 5 8-2 0-3 1-4 1 3 2 5 3 8 3-2 1-3 2-4 3 4 1 8 1 12 1zM27 19c4-4 10-11 18-15-2 4-2 6-5 8 2 0 3 1 4 1-3 2-5 3-8 3 2 1 3 2 4 3-4 1-8 1-12 1z" fill="#e8bd4a" stroke="#5a3e10" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 18c0-5 2-8 4-8s4 3 4 8l-1 9h-6z" fill="#d4a63a" stroke="#5a3e10" stroke-width="1.5"/><circle cx="24" cy="9" r="3.6" fill="#e8bd4a" stroke="#5a3e10" stroke-width="1.5"/><path d="M27 8.5l3 1.5-3 1" fill="#c0392b" stroke="#5a3e10" stroke-width="1"/><path d="M21 27l-2 2M27 27l2 2" stroke="#5a3e10" stroke-width="1.5"/>',
   methode:'<path d="M14 6h22l8 8v28H14Z" fill="#f3e6c8" stroke="currentColor" stroke-width="2.5"/><path d="M36 6v8h8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 22h18M20 29h18M20 36h12" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="40" r="6" fill="#d4a63a" stroke="currentColor" stroke-width="2"/>',
   kw:'<path d="M24 6v38" stroke="currentColor" stroke-width="3"/><path d="M24 10h16l5 5-5 5H24Z" fill="#d4a63a" stroke="currentColor" stroke-width="2.5"/><path d="M24 24H9l-5 5 5 5h15Z" fill="#c0392b" stroke="currentColor" stroke-width="2.5"/>',
   tempora:'<path d="M14 6h20M14 42h20M16 6q0 14 8 18q-8 4 -8 18M32 6q0 14 -8 18q8 4 8 18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 14h10l-5 8Z M18 40q6 -9 12 0Z" fill="#d4a63a"/>',
@@ -137,7 +154,16 @@ const ICONS = {
   dolch:'<path d="M24 4l4 24h-8Z" fill="#dfe4ea" stroke="currentColor" stroke-width="2"/><rect x="15" y="28" width="18" height="4" rx="2" fill="#d4a63a" stroke="currentColor" stroke-width="1.5"/><rect x="21" y="32" width="6" height="12" fill="#5a3a1a"/>',
   mail:'<rect x="6" y="12" width="36" height="24" rx="3" fill="#f3e6c8" stroke="currentColor" stroke-width="2.5"/><path d="M6 14l18 12 18-12" fill="none" stroke="currentColor" stroke-width="2.5"/>',
 };
-function icon(name, cls = ""){ return `<svg viewBox="0 0 48 48" class="ic ${cls}" aria-hidden="true">${ICONS[name] || ICONS.methode}</svg>`; }
+const BADGE = {methode:"#f2d58a", kw:"#f6b98a", tempora:"#a9d4e6", haus:"#f0a98f", pron:"#c9b6ea", pc:"#b9a2e0", rsa:"#a8dcc0", vok:"#f2d58a", caesar:"#cfe3a8", karte:"#a9d4e6", plan:"#a8dcc0", helfer:"#f2d58a", eltern:"#f6c7c0", set:"#d6d0c4", start:"#f6b98a", labor:"#a8dcc0", papier:"#f2e4c4", probe:"#f0a98f", schwert:"#d6d0c4", herz:"#f6c7c0", stern:"#f2d58a", zelt:"#f6b98a", dolch:"#e9a0a0", mail:"#c9b6ea", ton:"#a9d4e6", tonaus:"#d6d0c4", adler:"#f2d58a"};
+function icon(name, cls = ""){
+  const g = ICONS[name] || ICONS.methode;
+  if(/plain|lock/.test(cls) || name === "done" || name === "schloss") return `<svg viewBox="0 0 48 48" class="ic ${cls}" aria-hidden="true">${g}</svg>`;
+  const id = "bd" + (icon.n = (icon.n || 0) + 1), c = BADGE[name] || "#f2d58a";
+  return `<svg viewBox="0 0 48 48" class="ic badge ${cls}" aria-hidden="true"><defs><radialGradient id="${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.32)}"/></radialGradient></defs>
+    <circle cx="24" cy="25" r="22.5" fill="#2b1a10" opacity=".35"/><circle cx="24" cy="24" r="22.5" fill="#7a1616"/><circle cx="24" cy="24" r="20.5" fill="#c99a2e"/><circle cx="24" cy="24" r="18.6" fill="url(#${id})"/>
+    <path d="M10 17 A16 16 0 0 1 30 8" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+    <g transform="translate(24 24.5) scale(.62) translate(-24 -24)" style="color:#2b1a10">${g}</g></svg>`;
+}
 
 /* ---------- Szenen-Hintergründe ---------- */
 function sky(c1, c2, id){ return `<defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="300" fill="url(#sk${id})"/>`; }
@@ -147,6 +173,7 @@ function hills(y, col, amp = 30, seed = 1){ let d = `M0 300 L0 ${y}`; for(let x 
 function waves(y, col){ let s = ""; for(let k = 0; k < 3; k++){ let d = `M0 ${y + k * 18}`; for(let x = 0; x <= 800; x += 40) d += ` q10 -6 20 0 q10 6 20 0`; s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" opacity="${.5 - k * .12}"/>`; } return s; }
 function ship(x, y, s, col, sail){ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0 Q0 26 60 0 L52 -6 L-52 -6Z" fill="${col}"/><rect x="-2" y="-80" width="4" height="76" fill="${col}"/><path d="M-36 -74 Q0 -60 36 -74 L32 -18 Q0 -8 -32 -18Z" fill="${sail}"/><path d="M-60 0 q-10 -14 -4 -24" fill="none" stroke="${col}" stroke-width="5"/></g>`; }
 function sceneSVG(id){
+  const src = IMG(id); if(src) return `<img class="scenesvg sceneimg" src="${src}" alt="">`;
   let s = `<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" class="scenesvg" aria-hidden="true">`;
   switch(id){
     case "sulla": s += sky("#f4b26a", "#7a3d4a", 1) + `<circle cx="620" cy="110" r="46" fill="#ffd89a" opacity=".85"/>` + hills(230, "#5a3346", 40, 1.3) + temple(140, 150, 150, 120, "#3a2030") + `<rect x="330" y="170" width="90" height="70" fill="#3a2030"/><rect x="340" y="150" width="70" height="20" fill="#3a2030"/>` + temple(470, 175, 110, 90, "#2e1826") + hills(270, "#24121e", 18, 2); break;

@@ -18,7 +18,7 @@ function importSave(code){
 }
 function openMenu(){
   const fighting = screen.cur === "duel" && D && !D.ended;
-  const m = modal(`<h2>☰ Menü</h2>${fighting ? `<p class="small warnline">Das laufende Duell wird abgebrochen.</p>` : ""}<div class="menu-list"></div>`, [["Zurück zum Spiel", "gold"]]);
+  const m = modal(`<h2>☰ Menü</h2>${fighting ? `<p class="small warnline">Das laufende Wortgefecht wird abgebrochen.</p>` : ""}<div class="menu-list"></div>`, [["Zurück zum Spiel", "gold"]]);
   const list = m.querySelector(".menu-list");
   const go = fn => () => { m.remove(); if(D) D.ended = true; fn(); };
   const item = (ic, tx, sub, fn) => { const b = el("button", "mitem", `${icon(ic)}<span><b>${tx}</b><small>${sub}</small></span>`); b.onclick = () => { sfx("click"); fn(); }; list.append(b); };
@@ -202,6 +202,7 @@ function mapScreen(focus){
   const r = rankOf(), pct = r.next ? Math.round((S.gloria - r.base) / (r.next - r.base) * 100) : 100;
   s.append(el("div", "maphead", `<div class="mh-l">${emblemSVG()}<div><h1>VENI · VIDI · VERTI</h1><small>${esc(pname())} · ${r.name}</small></div></div>
     <div class="mh-r"><div class="rankbar" title="Gloria"><span>${S.gloria} Gloria</span><i style="width:${pct}%"></i></div><small>${r.next ? `nächster Rang: ${r.nextName} (${r.next})` : "höchster Rang!"}</small><div class="cd">⏳ Kursarbeit ${countdownText()}</div></div>`));
+  s.append(eagleBar());
   // Tagesbefehl
   const ord = todayOrders();
   const tb = el("div", "card orders", `<div class="tiro-line row">${portrait("tiro", "sm")}<div><b>Tiros Tagesbefehl</b><small>${fmtDay(today(), true)}</small></div></div>`);
@@ -242,6 +243,19 @@ function mapScreen(focus){
   s.append(tiles);
   if(typeof focus === "string"){ const g = mw.querySelector(`[data-id="${focus}"]`); if(g) g.classList.add("hl"); }
   if(!S.seenMapTip){ S.seenMapTip = true; save(); later(() => modal(`${portrait("tiro", "md")}<h2>Das ist Caesars Weg</h2><p>Jede Station auf der Karte ist ein Abschnitt aus Caesars Leben und ein Thema deiner Checkliste. Oben steht immer <b>Tiros Tagesbefehl</b>: Tipp einfach auf den ersten Auftrag.</p><p>Station 1 beginnt mit dem <b>Übersetzungs-Camp</b>.</p>`, [["Los! ▸", "gold", () => stationMenu(STATIONS[0])]]), 500); }
+}
+
+function eagleBar(){
+  const n = eagles(), g = gearOf(n), nx = GEAR.find(x => x.min > n);
+  const b = el("button", "eaglebar", `<span class="eagles">${STATIONS.map((st, i) => `<i class="${i < n ? "got" : ""}" title="${st.place}">${ICONS.adler ? `<svg viewBox="0 0 48 48">${ICONS.adler}</svg>` : "🦅"}</i>`).join("")}</span>
+    <span class="eb-t"><b>Legionsadler ${n} / 6</b><small>${esc(g.name)}${nx ? ` · nächste Ausrüstung ab ${nx.min} Adlern` : " · volle Ausrüstung!"}</small></span>${portrait("player", "xs")}`);
+  b.onclick = () => { sfx("click"); gearModal(); };
+  return b;
+}
+function gearModal(){
+  const n = eagles();
+  modal(`<h2>Deine Ausrüstung</h2><p>Für jede geschaffte Station bekommst du einen <b>Legionsadler</b>. Mit den Adlern wächst deine Ausrüstung, bis du nach den Iden des März im Triumphzug durch Rom ziehst.</p>
+    <div class="gearrow">${GEAR.map(g => `<div class="gear ${n >= g.min ? "have" : "lock"}">${IMG("p-player" + GEAR.indexOf(g)) ? `<div class="portrait img sm" style="--pc:#8e1b1b"><img src="${IMG("p-player" + GEAR.indexOf(g))}" alt=""></div>` : `<div class="portrait sm" style="--pc:#8e1b1b">${bustSVG("player", {look:g.look})}</div>`}<b>${g.name}</b><small>${g.min ? `ab ${g.min} Adlern` : "Start"}</small></div>`).join("")}</div>`, [["Schließen", "gold", null]]);
 }
 
 /* ---------- Elternbereich ---------- */
@@ -344,5 +358,8 @@ function parentScreen(tab = "over"){
 /* ---------- Start ---------- */
 function boot(){
   load(); initActivity();
+  const r = document.documentElement.style;
+  if(IMG("pergament")) r.setProperty("--perg", `url(${IMG("pergament")})`);
+  if(IMG("tafel")) r.setProperty("--tafel", `url(${IMG("tafel")})`);
   if(S.started) mapScreen(); else startScreen();
 }

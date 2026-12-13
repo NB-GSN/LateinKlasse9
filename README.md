@@ -20,7 +20,7 @@ Der Spieler reist mit seinem Coach **Tiro** (Ciceros Schreiber) durch Caesars Le
 | 6 Rubikon, 49 v. Chr. | Ālea iacta est | Relativer Satzanschluss + kleine Wörter | L13, L14 |
 | Endkampf | Iden des März 44 v. Chr. | Casca (Formen), Cassius (Satzanalyse), Brutus (Brief übersetzen) | alle |
 
-Jede Station: **Camp-Lektion** (falls noch nicht gemacht) → **Briefing** zu Caesars Leben → **Vokabel-Runde** → **Training** → **Übersetzungs-Werkstatt** (ganzer lateinischer Text, Satz für Satz) → **Duell**. Wählbar sind die Modi *Lehrling* (Auswahl, viele Hilfen) und *Profi* (selbst übersetzen, Formen eintippen, goldener Lorbeer).
+Jede Station: **Camp-Lektion** (falls noch nicht gemacht) → **Briefing** zu Caesars Leben → **Vokabel-Runde** → **Training** → **Übersetzungs-Werkstatt** (ganzer lateinischer Text, Satz für Satz) → **Wortgefecht** gegen den Gegner der Station (richtige Antworten bringen die Waage auf deine Seite). Für jede Station gibt es einen **Legionsadler**, mit den Adlern wächst die Ausrüstung der Spielfigur bis zum Triumphzug. Wählbar sind die Modi *Lehrling* (Auswahl, viele Hilfen) und *Profi* (selbst übersetzen, Formen eintippen, goldener Lorbeer).
 
 ## Bausteine
 
@@ -56,12 +56,14 @@ src/                Quelltext
   content.js        Camp, Stationen, Texte, Endkampf, Satz-Labor, Probe-Kursarbeit
   grammar.js        Formen-Maschine und Aufgaben-Generatoren
   core.js           Spielstand, Lernstand, Töne, Oberflächen-Bausteine
-  art.js            Figuren, Symbole, Szenen, Karte (alles SVG)
+  art.js            Figuren, Symbole, Szenen, Karte (SVG; Bilder aus img/ haben Vorrang)
   sentence.js       Übersetzungs-Werkstatt
-  play.js           Fragen, Dialoge, Duelle, Stationen, Camp, Endkampf
+  play.js           Fragen, Dialoge, Wortgefechte, Stationen, Camp, Endkampf
   train.js          Übungsplatz, Vokabeltrainer, Satz-Labor, Papier, Probe-Kursarbeit
   hub.js            Start, Karte, Menü, Lateinhelfer, Fahrplan, Elternbereich
   style.css, head.html, build.js
+img/                Bilder im Graphic-Novel-Stil (WebP: p-*.webp Porträts, Hintergründe,
+                    pergament, tafel). build.js bettet sie ein; fehlt ein Bild, bleibt die SVG-Szene.
 data/vocab.txt      Vokabelliste als Text (Lektion | Latein | Angaben | Deutsch)
 icons/, manifest.webmanifest   App-Symbol fürs iPad
 qr-veni-vidi-verti.jpg         QR-Poster zum Ausdrucken
