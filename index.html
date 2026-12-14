@@ -2013,16 +2013,34 @@ function sceneSVG(id){
 /* ---------- Titelemblem ---------- */
 function emblemSVG(){
   const gid = "eg" + (emblemSVG.n = (emblemSVG.n || 0) + 1);
-  let s = `<svg viewBox="0 0 300 240" class="emblem" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#9a6a14"/></linearGradient></defs>`;
-  const cx = 150, cy = 118, r = 92;
-  const leaf = (deg, side, k) => {
-    const a = deg * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-    const tang = deg + (side < 0 ? 90 : -90), sz = 1 - k * .025;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tang.toFixed(1)})"><path d="M0 0 Q9 -13 0 -${(30 * sz).toFixed(1)} Q-9 -13 0 0Z" fill="url(#${gid})" stroke="#6e4a10" stroke-width="1.4" transform="rotate(${-38 * side}) translate(0 -4)"/><path d="M0 0 Q9 -13 0 -${(26 * sz).toFixed(1)} Q-9 -13 0 0Z" fill="url(#${gid})" stroke="#6e4a10" stroke-width="1.4" transform="rotate(${30 * side}) translate(0 -4)"/></g>`;
+  let s = `<svg viewBox="0 0 300 250" class="emblem" aria-hidden="true"><defs>
+    <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e6b54c"/><stop offset="1" stop-color="#9a6a14"/></linearGradient>
+    <linearGradient id="${gid}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b94e"/><stop offset="1" stop-color="#8a5c12"/></linearGradient>
+    <linearGradient id="${gid}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23a2c"/><stop offset="1" stop-color="#7a1414"/></linearGradient></defs>`;
+  const cx = 150, cy = 118, R = 90, rad = d => d * Math.PI / 180;
+  const pt = (t, r = R) => [cx + r * Math.cos(rad(t)), cy + r * Math.sin(rad(t))];
+  const leaf = (t, tilt, L, back) => {
+    const [x, y] = pt(t), w = L * .3;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t + 180 + tilt).toFixed(1)})"><path d="M0 0C${w} ${-L * .28} ${w * .85} ${-L * .74} 0 ${-L}C${-w * .85} ${-L * .74} ${-w} ${-L * .28} 0 0Z" fill="url(#${back ? gid + "d" : gid})" stroke="#5e3d0c" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -2L0 ${-L * .86}" stroke="#7a5212" stroke-width="1" opacity=".7"/></g>`;
   };
-  for(let k = 0; k < 9; k++){ s += leaf(100 + k * 18, -1, k) + leaf(80 - k * 18, 1, k); }
-  s += `<path d="M118 214 Q150 196 182 214 L196 232 L172 224 L150 230 L128 224 L104 232Z" fill="#b3261e" stroke="#5a1010" stroke-width="2"/>`;
-  s += `<text x="150" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="700" fill="url(#${gid})" stroke="#5a1010" stroke-width="1.5" letter-spacing="2">VVV</text>`;
+  const branch = () => {
+    let b = `<path d="M${pt(98).map(v => v.toFixed(1)).join(" ")}A${R} ${R} 0 0 1 ${pt(250).map(v => v.toFixed(1)).join(" ")}" fill="none" stroke="#6e4a10" stroke-width="3.2" stroke-linecap="round"/>`;
+    const N = 12; let back = "", front = "";
+    for(let k = 0; k < N; k++){
+      const t = 104 + k * 12.6, L = 34 - k * 1.2;
+      back += leaf(t + 4, -40, L * .92, true);
+      front += leaf(t, 38, L, false);
+      if(k % 3 === 1){ const [bx, by] = pt(t + 6, R + 7); front += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.6" fill="#7a4a8a" stroke="#3a1e40" stroke-width="1"/>`; }
+    }
+    return back + b + front + leaf(252, 6, 22, false);
+  };
+  s += `<g>${branch()}</g><g transform="translate(300 0) scale(-1 1)">${branch()}</g>`;
+  // Schleife
+  s += `<g stroke="#4a0c0c" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M150 208 L128 238 L136 236 L140 246 L156 214Z" fill="url(#${gid}r)"/><path d="M150 208 L172 238 L164 236 L160 246 L144 214Z" fill="url(#${gid}r)"/>
+    <path d="M150 208 C130 190 108 196 112 210 C116 224 138 218 150 208Z" fill="url(#${gid}r)"/><path d="M150 208 C170 190 192 196 188 210 C184 224 162 218 150 208Z" fill="url(#${gid}r)"/>
+    <ellipse cx="150" cy="208" rx="9" ry="8" fill="#b3261e"/></g>`;
+  s += `<text x="150" y="137" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="50" font-weight="700" fill="url(#${gid})" stroke="#5a1010" stroke-width="1.4" letter-spacing="3">VVV</text>`;
   return s + `</svg>`;
 }
 
